@@ -12,17 +12,19 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf()
 const now = [
   {
     name: 'Heidi',
+    brand: '#eab308',
     role: 'Senior software engineer',
     href: 'https://www.heidihealth.com',
     logo: heidiLogo,
-    description: 'Working on authz and the enterprise scaffolding behind our AI medical scribe.',
+    description: "Working on authn/z, identity and tenancy for Heidi's platform.",
     details: [
-      'Deciding who can see and do what, across clinicians, teams and whole organisations.',
-      'Building what large healthcare organisations need before they can roll Heidi out to everyone.',
+      "Designing and building a new authorization framework, used across the platform and by Heidi's customer-facing agent.",
+      'Building and running collaboration as a service, so other teams can build collaborative features across the product.',
     ],
   },
   {
     name: 'Tallow',
+    brand: '#ea7a0c',
     role: 'Building, experimental',
     href: 'https://www.tallow.dev',
     logo: tallowLogo,
@@ -37,6 +39,7 @@ const now = [
 const previously = [
   {
     name: 'Generate Zero',
+    brand: '#2a9d8f',
     role: 'Principal engineer',
     href: 'https://generatezero.co.nz',
     logo: generateZeroLogo,
@@ -53,16 +56,16 @@ const sections = [
   { title: 'Previously', items: previously },
 ];
 
-const label = 'text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-500 mb-4';
+const label = 'flex items-center gap-3 font-mono text-xs text-neutral-500 mb-2 after:content-[""] after:flex-1 after:h-px after:bg-neutral-200 dark:after:bg-neutral-800';
 ---
 
 <Base>
-  <header class="flex items-center gap-5">
-    <Image src={headshot} alt="Photo of Michael Howell" class="w-20 h-20 rounded-full object-cover shrink-0" widths={[80, 160, 240]} sizes="80px" format="webp" loading="eager" />
+  <header class="flex items-end justify-between gap-6">
     <div>
-      <h1 class="text-3xl font-bold tracking-tight">Michael Howell</h1>
-      <p class="mt-1 text-neutral-500 dark:text-neutral-400">Engineer, builder, tinkerer. Sydney, Australia.</p>
+      <h1 class="text-5xl sm:text-6xl font-semibold tracking-tighter leading-[0.95]">Michael<br />Howell</h1>
+      <p class="mt-4 font-mono text-sm text-neutral-500 dark:text-neutral-400">Engineer, builder, tinkerer · Sydney</p>
     </div>
+    <Image src={headshot} alt="Photo of Michael Howell" class="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl object-cover shrink-0 rotate-2" widths={[128, 256, 384]} sizes="128px" format="webp" loading="eager" />
   </header>
 
   <p class="mt-8 text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">I'm a software engineer who has spent my career at startups, first in climate tech and now in healthtech. I studied computer systems engineering at the University of Auckland before moving to Sydney. Most of my spare time goes into how AI is changing the way engineers work, and the rest into tinkering with hardware.</p>
@@ -70,19 +73,19 @@ const label = 'text-xs uppercase tracking-wide text-neutral-500 dark:text-neutra
   {sections.map(({ title, items }) => (
     <section class="mt-14">
       <h2 class={label}>{title}</h2>
-      <ul class="space-y-6">
+      <ul class="space-y-2">
         {items.map((item) => (
           <li>
-            <a href={item.href} target="_blank" rel="noopener" class="group flex gap-4">
+            <a href={item.href} target="_blank" rel="noopener" style={`--brand: ${item.brand}`} class="group flex gap-4 -mx-4 p-4 rounded-2xl transition-colors hover:bg-[color-mix(in_oklab,var(--brand)_10%,transparent)]">
               <Image src={item.logo} alt="" class="w-10 h-10 rounded-lg shrink-0 ring-1 ring-black/5 dark:ring-white/10" width={40} height={40} />
               <div>
-                <p class="font-medium text-neutral-900 dark:text-neutral-100 group-hover:text-accent transition-colors">
+                <p class="font-medium text-neutral-900 dark:text-neutral-100 ">
                   {item.name} <span class="font-normal text-neutral-500 dark:text-neutral-400">· {item.role}</span>
                 </p>
                 <p class="mt-0.5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">{item.description}</p>
                 <ul class="mt-2 space-y-1 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
                   {item.details.map((detail) => (
-                    <li class="pl-4 relative before:content-['–'] before:absolute before:left-0">{detail}</li>
+                    <li class="pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[0.65em] before:w-2 before:h-0.5 before:rounded-full before:bg-(--brand)">{detail}</li>
                   ))}
                 </ul>
               </div>
@@ -102,8 +105,8 @@ const label = 'text-xs uppercase tracking-wide text-neutral-500 dark:text-neutra
         {posts.map((post) => (
           <li>
             <a href={`/blog/${post.id}`} class="group flex items-baseline justify-between gap-4">
-              <span class="text-neutral-900 dark:text-neutral-100 group-hover:text-accent transition-colors">{post.data.title}</span>
-              <span class="text-xs text-neutral-500 shrink-0 tabular-nums">{post.data.date.toLocaleDateString('en-NZ', { year: 'numeric', month: 'short' })}</span>
+              <span class="text-neutral-900 dark:text-neutral-100 ">{post.data.title}</span>
+              <span class="font-mono text-xs text-neutral-500 shrink-0">{post.data.date.toLocaleDateString('en-NZ', { year: 'numeric', month: 'short' })}</span>
             </a>
           </li>
         ))}
