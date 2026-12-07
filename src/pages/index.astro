@@ -3,59 +3,119 @@ import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import headshot from '../assets/headshot.jpg';
+import heidiLogo from '../assets/heidi-logo.png';
+import tallowLogo from '../assets/tallow-logo.svg';
+import generateZeroLogo from '../assets/generate-zero-logo.png';
 
-const posts = await getCollection('blog');
-const latestPost = posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())[0];
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const now = [
+  {
+    name: 'Heidi',
+    role: 'Senior software engineer',
+    href: 'https://www.heidihealth.com',
+    logo: heidiLogo,
+    description: 'Working on authz and the enterprise scaffolding behind our AI medical scribe.',
+    details: [
+      'Deciding who can see and do what, across clinicians, teams and whole organisations.',
+      'Building what large healthcare organisations need before they can roll Heidi out to everyone.',
+    ],
+  },
+  {
+    name: 'Tallow',
+    role: 'Building, experimental',
+    href: 'https://www.tallow.dev',
+    logo: tallowLogo,
+    description: 'An experimental software factory for teams.',
+    details: [
+      'Exploring how a team plans, builds and reviews software when agents do much of the building.',
+      "Plans, agent runs and reviews shared across the team, rather than living in one person's terminal.",
+    ],
+  },
+];
+
+const previously = [
+  {
+    name: 'Generate Zero',
+    role: 'Principal engineer',
+    href: 'https://generatezero.co.nz',
+    logo: generateZeroLogo,
+    description: "Helping NZ's biggest businesses measure and reduce their carbon emissions.",
+    details: [
+      "Turning a business's everyday activity into a carbon footprint, and a plan to bring it down.",
+      'Building and leading the team behind the product.',
+    ],
+  },
+];
+
+const sections = [
+  { title: 'Now', items: now },
+  { title: 'Previously', items: previously },
+];
+
+const label = 'text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-500 mb-4';
 ---
 
 <Base>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <!-- Name + Role -->
-    <div class="bg-neutral-50 dark:bg-neutral-900 rounded-2xl p-8 border border-neutral-100 dark:border-neutral-800">
+  <header class="flex items-center gap-5">
+    <Image src={headshot} alt="Photo of Michael Howell" class="w-20 h-20 rounded-full object-cover shrink-0" widths={[80, 160, 240]} sizes="80px" format="webp" loading="eager" />
+    <div>
       <h1 class="text-3xl font-bold tracking-tight">Michael Howell</h1>
-      <p class="mt-2 text-neutral-500 dark:text-neutral-400 text-lg">Engineer, builder, tinkerer</p>
-      <p class="mt-1 text-sm text-neutral-500 dark:text-neutral-500">Sydney, Australia</p>
-      <p class="mt-4 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">Computer systems engineering grad from the University of Auckland, now based in Sydney. I thrive in startup culture and love building things that matter, especially where cleantech, fintech, and healthtech meet great engineering. Currently obsessed with using AI to supercharge developer productivity. Also a bit of a hardware nerd, fascinated by how the physical stuff shapes the digital world.</p>
+      <p class="mt-1 text-neutral-500 dark:text-neutral-400">Engineer, builder, tinkerer. Sydney, Australia.</p>
     </div>
+  </header>
 
-    <!-- Photo + Links stacked -->
-    <div class="flex flex-col gap-4">
-      <div class="bg-neutral-50 dark:bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-100 dark:border-neutral-800 flex-1">
-        <Image src={headshot} alt="Photo of Michael Howell" class="w-full h-full object-cover" widths={[400, 600, 800]} sizes="(max-width: 768px) 100vw, 50vw" format="webp" loading="eager" />
-      </div>
-      <div class="bg-neutral-50 dark:bg-neutral-900 rounded-2xl p-6 border border-neutral-100 dark:border-neutral-800">
-        <p class="text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-500 mb-3">Links</p>
-        <div class="flex gap-4">
-          <a href="https://github.com/Mykhol" target="_blank" rel="noopener" class="text-accent underline underline-offset-2 transition-colors text-sm">GitHub &nearr;</a>
-          <a href="https://linkedin.com/in/mh-michael-howell" target="_blank" rel="noopener" class="text-accent underline underline-offset-2 transition-colors text-sm">LinkedIn &nearr;</a>
-        </div>
-      </div>
-    </div>
+  <p class="mt-8 text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">I'm a software engineer who has spent my career at startups, first in climate tech and now in healthtech. I studied computer systems engineering at the University of Auckland before moving to Sydney. Most of my spare time goes into how AI is changing the way engineers work, and the rest into tinkering with hardware.</p>
 
-    <!-- Currently -->
-    <div class="bg-neutral-50 dark:bg-neutral-900 rounded-2xl p-6 border border-neutral-100 dark:border-neutral-800">
-      <p class="text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-500 mb-2">Currently</p>
-      <p class="text-sm text-neutral-700 dark:text-neutral-300">Senior software engineer at <a href="https://www.heidihealth.com" class="text-accent underline underline-offset-2" target="_blank" rel="noopener">Heidi</a>, working on authz and the enterprise scaffolding behind our AI medical scribe.</p>
-    </div>
+  {sections.map(({ title, items }) => (
+    <section class="mt-14">
+      <h2 class={label}>{title}</h2>
+      <ul class="space-y-6">
+        {items.map((item) => (
+          <li>
+            <a href={item.href} target="_blank" rel="noopener" class="group flex gap-4">
+              <Image src={item.logo} alt="" class="w-10 h-10 rounded-lg shrink-0 ring-1 ring-black/5 dark:ring-white/10" width={40} height={40} />
+              <div>
+                <p class="font-medium text-neutral-900 dark:text-neutral-100 group-hover:text-accent transition-colors">
+                  {item.name} <span class="font-normal text-neutral-500 dark:text-neutral-400">· {item.role}</span>
+                </p>
+                <p class="mt-0.5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">{item.description}</p>
+                <ul class="mt-2 space-y-1 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
+                  {item.details.map((detail) => (
+                    <li class="pl-4 relative before:content-['–'] before:absolute before:left-0">{detail}</li>
+                  ))}
+                </ul>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 
-    <!-- Previously -->
-    <div class="bg-neutral-50 dark:bg-neutral-900 rounded-2xl p-6 border border-neutral-100 dark:border-neutral-800">
-      <p class="text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-500 mb-2">Previously</p>
-      <p class="text-sm text-neutral-700 dark:text-neutral-300">Principal engineer at <a href="https://generatezero.co.nz" class="text-accent underline underline-offset-2" target="_blank" rel="noopener">Generate Zero</a>, leading the engineering team and helping NZ's biggest businesses measure and reduce their carbon emissions.</p>
-    </div>
-
-    <!-- Latest Post (spans 2 columns) -->
-    {latestPost ? (
-      <a href={`/blog/${latestPost.id}`} class="md:col-span-2 bg-neutral-50 dark:bg-neutral-900 rounded-2xl p-6 border border-neutral-100 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-600 transition-colors block">
-        <p class="text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-500 mb-2">Latest writing</p>
-        <p class="text-sm font-medium text-neutral-900 dark:text-neutral-100">{latestPost.data.title}</p>
-        <p class="text-xs text-neutral-500 dark:text-neutral-500 mt-1">{latestPost.data.date.toLocaleDateString('en-NZ', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-      </a>
+  <section class="mt-14">
+    <h2 class={label}>Writing</h2>
+    {posts.length === 0 ? (
+      <p class="text-sm text-neutral-500 italic">Coming soon</p>
     ) : (
-      <div class="md:col-span-2 bg-neutral-50 dark:bg-neutral-900 rounded-2xl p-6 border border-neutral-100 dark:border-neutral-800">
-        <p class="text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-500 mb-2">Latest writing</p>
-        <p class="text-sm text-neutral-500 dark:text-neutral-500 italic">Coming soon</p>
-      </div>
+      <ul class="space-y-3">
+        {posts.map((post) => (
+          <li>
+            <a href={`/blog/${post.id}`} class="group flex items-baseline justify-between gap-4">
+              <span class="text-neutral-900 dark:text-neutral-100 group-hover:text-accent transition-colors">{post.data.title}</span>
+              <span class="text-xs text-neutral-500 shrink-0 tabular-nums">{post.data.date.toLocaleDateString('en-NZ', { year: 'numeric', month: 'short' })}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     )}
-  </div>
+  </section>
+
+  <section class="mt-14">
+    <h2 class={label}>Elsewhere</h2>
+    <div class="flex gap-5 text-sm">
+      <a href="https://github.com/Mykhol" target="_blank" rel="noopener" class="text-accent underline underline-offset-2">GitHub &nearr;</a>
+      <a href="https://linkedin.com/in/mh-michael-howell" target="_blank" rel="noopener" class="text-accent underline underline-offset-2">LinkedIn &nearr;</a>
+    </div>
+  </section>
 </Base>

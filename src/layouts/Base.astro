@@ -9,6 +9,7 @@ interface Props {
 
 const { title = 'Michael Howell', description = 'Software engineer, tinkerer' } = Astro.props;
 const pageTitle = title === 'Michael Howell' ? title : `${title} | Michael Howell`;
+const isHome = Astro.url.pathname === '/';
 ---
 
 <!doctype html>
@@ -43,20 +44,9 @@ const pageTitle = title === 'Michael Howell' ? title : `${title} | Michael Howel
     </script>
   </head>
   <body class="bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 antialiased relative min-h-screen">
-    <div class="fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-      <div class="absolute inset-0 dot-grid"></div>
-      <div class="absolute w-[80%] h-[80%] rounded-full bg-blue-200/50 dark:bg-blue-900/25 blur-[180px] animate-blob" data-blob></div>
-      <div class="absolute w-[75%] h-[75%] rounded-full bg-violet-200/40 dark:bg-violet-900/20 blur-[180px] animate-blob animation-delay-2000" data-blob></div>
-      <div class="absolute w-[85%] h-[65%] rounded-full bg-sky-200/40 dark:bg-sky-900/20 blur-[180px] animate-blob animation-delay-4000" data-blob></div>
-      <script is:inline>
-        document.querySelectorAll('[data-blob]').forEach(function (el) {
-          el.style.top = (Math.random() * 80 - 30) + '%';
-          el.style.left = (Math.random() * 80 - 25) + '%';
-        });
-      </script>
-    </div>
+    <div class="absolute inset-x-0 top-0 h-[480px] -z-10 dot-grid" aria-hidden="true"></div>
     <nav class="max-w-3xl mx-auto px-6 py-8 flex justify-between items-center">
-      <a href="/" class="text-sm font-medium text-neutral-900 dark:text-neutral-100 hover:text-accent transition-colors">Michael Howell</a>
+      {isHome ? <span /> : <a href="/" class="text-sm font-medium text-neutral-900 dark:text-neutral-100 hover:text-accent transition-colors">Home</a>}
       <div class="flex items-center gap-4">
         <a href="/blog" class="text-sm text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">blog</a>
         <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
